@@ -1,0 +1,38 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Vagrantfile                                        :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: zbendahh <zbendahh@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2026/11/30 10:55:55 by zbendahh          #+#    #+#              #
+#    Updated: 2026/11/30 10:55:59 by zbendahh         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+SERVER_NODE = "zbendahhs"
+SERVER_HOSTNAME = "zbendahhs"
+SERVER_IP = "192.168.56.110"
+SERVER_MEMORY = 2048
+SERVER_CPUS = 2
+
+Vagrant.configure("2") do |config|
+
+  config.vm.box = "ubuntu/jammy64"
+
+  config.vm.define SERVER_NODE do |server|
+    server.vm.hostname = SERVER_HOSTNAME
+    server.vm.network "private_network", ip: SERVER_IP
+
+    server.vm.network "forwarded_port", guest: 80, host: 8080
+    server.vm.network "forwarded_port", guest: 443, host: 8443
+
+    server.vm.provider "virtualbox" do |vb|
+      vb.memory = SERVER_MEMORY
+      vb.cpus = SERVER_CPUS
+    end
+
+    server.vm.provision "shell", path: "scripts/bootstrap.sh"
+  end
+
+end
