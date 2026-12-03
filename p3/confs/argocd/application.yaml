@@ -6,7 +6,7 @@
 #    By: zbendahh <zbendahh@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/01 09:19:50 by zbendahh          #+#    #+#              #
-#    Updated: 2026/12/02 07:25:18 by zbendahh         ###   ########.fr        #
+#    Updated: 2026/12/03 06:01:38 by zbendahh         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/bend4774n3/zbendahh-iot
+    repoURL: https://github.com/bend4774n3/Inception-of-Things
     targetRevision: main
     path: p3/confs/dev
   destination:
